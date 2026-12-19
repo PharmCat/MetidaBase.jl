@@ -365,6 +365,8 @@ using Test, Tables, TypedTables, DataFrames, CSV
     end
     erdds = MetidaBase.DataSet(erd)
 
+    @test haskey(erdds[1], :p1) 
+    
     @test getindex(erdds[1], :p1) == 3
 
     @test MetidaBase.getresultindex_safe(erdds[1], :p1) == 3

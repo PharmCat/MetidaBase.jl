@@ -28,6 +28,10 @@ Tables.rowaccess(::AbstractDataSet) = false
 # BASE
 ################################################################################
 
+function Base.haskey(a::T, s::Symbol) where T <: AbstractResultData
+    return haskey(a.result, s)
+end
+
 function Base.getindex(d::DataSet, ind::Int)
     d.ds[ind]
 end
