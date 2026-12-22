@@ -46,7 +46,13 @@ end
 """
 Find all non-unique values.
 """
-nonunique(v) = [k for (k, v) in StatsBase.countmap(v) if v > 1]
+function nonunique(v)
+    counts = Dict{eltype(v), Int}()
+    for value in v
+        counts[value] = get(counts, value, 0) + 1
+    end
+    return [value for (value, count) in counts if count > 1]
+end
 
 
 ################################################################################

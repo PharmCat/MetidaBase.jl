@@ -14,6 +14,8 @@
     @test isempty(MetidaBase.nonunique(Int[]))
     @test isempty(MetidaBase.nonunique([1, 2, 3]))
     @test MetidaBase.nonunique([1, 1, 1]) == [1]
+    @test isequal(MetidaBase.nonunique(Union{Missing, Int}[missing, 1, missing]), [missing])
+    @test isequal(MetidaBase.nonunique([NaN, 1.0, NaN]), [NaN])
 
     @test MetidaBase.sortbyvec!(collect(1:8), [2, 5, 3, 1, 8, 4, 6, 7]) ==
           [2, 5, 3, 1, 8, 4, 6, 7]
