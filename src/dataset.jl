@@ -28,6 +28,10 @@ Tables.rowaccess(::AbstractDataSet) = false
 # BASE
 ################################################################################
 
+function Base.haskey(a::T, s::Symbol) where T <: AbstractResultData
+    return haskey(a.result, s)
+end
+
 function Base.getindex(d::DataSet, ind::Int)
     d.ds[ind]
 end
@@ -44,14 +48,28 @@ end
 @inline function getresultindex_unsafe(rd::T, ind::Symbol) where T <: AbstractResultData
     rd.result[ind]
 end
-getresultindex_safe(rd, ind::AbstractString)   = getresultindex_safe(rd, Symbol(ind))
-getresultindex_unsafe(rd, ind::AbstractString) = getresultindex_unsafe(rd, Symbol(ind))
+function _resultkey(rd, ind::AbstractString)
+    for key in keys(rd.result)
+        key isa Symbol && String(key) == ind && return key
+    end
+    return nothing
+end
+function getresultindex_safe(rd, ind::AbstractString)
+    key = _resultkey(rd, ind)
+    key === nothing && return missing
+    return rd.result[key]
+end
+function getresultindex_unsafe(rd, ind::AbstractString)
+    key = _resultkey(rd, ind)
+    key === nothing && throw(KeyError(ind))
+    return rd.result[key]
+end
 
 function Base.getindex(d::DataSet{T}, col::Int, ind) where T <: AbstractResultData
     getresultindex_safe(d[col], ind)
 end
 function Base.getindex(d::DataSet{T}, col::Colon, ind) where T <: AbstractResultData
-    @inbounds for i in Base.OneTo(length(d))
+    for i in Base.OneTo(length(d))
         if !haskey(d.ds[i].result, ind) return getresultindex_safe.(d.ds, ind) end
     end
     getresultindex_unsafe.(d.ds, ind)
@@ -97,7 +115,7 @@ function islessdict(a::AbstractDict{A1,A2}, b::AbstractDict{B1,B2}, k::Union{Abs
     l = length(k)
     av = Vector{Union{Missing, A2}}(undef, l)
     bv = Vector{Union{Missing, B2}}(undef, l)
-    @inbounds for i = 1:l
+    for i = 1:l
         av[i] = getindormiss(a, k[i])
         bv[i] = getindormiss(b, k[i])
     end
@@ -264,13 +282,13 @@ function getid(d::DataSet{T}, col::Int, ind) where T <: Union{AbstractIdData, Ab
     getid(d[col], ind)
 end
 function getid(d::DataSet{T}, col::Colon, ind) where T <: AbstractIdData
-    @inbounds for i in Base.OneTo(length(d))
+    for i in Base.OneTo(length(d))
         if !haskey(d.ds[i].id, ind) return getid_safe.(d.ds, ind) end
     end
     getid_unsafe.(d.ds, ind)
 end
 function getid(d::DataSet{T}, col::Colon, ind) where T <: AbstractIDResult
-    @inbounds for i in Base.OneTo(length(d))
+    for i in Base.OneTo(length(d))
         if !haskey(d.ds[i].data.id, ind) return getid_safe.(d.ds, ind) end
     end
     getid_unsafe.(d.ds, ind)
