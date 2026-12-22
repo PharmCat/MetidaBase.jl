@@ -4,9 +4,6 @@ authors = ["PharmCat <v.s.arnautov@yandex.ru> and contributors"]
 version = "0.16.0"
 
 [deps]
-CategoricalArrays = "324d7699-5711-5eae-9e2f-1d82baa6b597"
-CPUSummary = "2a0fbf3d-bb9c-48f3-b0a9-814d99fd7ab9"
-PrettyTables = "08abe8d2-0d0c-5749-adfa-8a2ac140af0d"
 Requires = "ae029012-a4dd-5104-9daa-d747884805df"
 PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
 StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
@@ -15,9 +12,6 @@ Tables = "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
 
 
 [compat]
-CategoricalArrays = "1"
-CPUSummary = "0.1, 0.2"
-PrettyTables = "3"
 Requires = "1"
 PrecompileTools = "1"
 StatsBase = "0.29, 0.30, 0.31, 0.32, 0.33, 0.34"

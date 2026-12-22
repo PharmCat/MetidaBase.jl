@@ -1,7 +1,7 @@
 # Заполняет словарь d индексами индивидуальных значений
 
 function indsdict!(d::Dict, cdata::Union{Tuple, NamedTuple, AbstractVector{AbstractVector}})
-    @inbounds for (i, element) in enumerate(zip(cdata...))
+    for (i, element) in enumerate(zip(cdata...))
         ind = ht_keyindex(d, element)
         if ind > 0
             push!(d.vals[ind], i)
@@ -14,7 +14,7 @@ function indsdict!(d::Dict, cdata::Union{Tuple, NamedTuple, AbstractVector{Abstr
     d
 end
 function indsdict!(d::Dict, cdata::AbstractVector)
-    @inbounds for i = 1:length(cdata)
+    for i = 1:length(cdata)
         ind = ht_keyindex(d, cdata[i])
         if ind > 0
             push!(d.vals[ind], i)
