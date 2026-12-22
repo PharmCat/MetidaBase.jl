@@ -163,45 +163,8 @@ function Base.size(t::MetidaTable, i::Int)
     end
 end
 
-function _compact_type(::Type{T}) where T
-    if Missing <: T
-        return string(nonmissingtype(T), "?")
-    end
-    return string(T)
-end
-
-function _print_compact_row(io::IO, values, widths)
-    print(io, "  ")
-    for i in eachindex(values, widths)
-        i > 1 && print(io, "   ")
-        value = values[i]
-        print(io, " "^(widths[i] - textwidth(value)), value)
-    end
-    println(io)
-end
-
 function Base.show(io::IO, table::MetidaTable)
-    columns = table.table
-    headers = collect(string.(keys(columns)))
-    types = [_compact_type(eltype(column)) for column in columns]
-    rows = [[string(column[row]) for column in columns] for row in 1:length(table)]
-    widths = [textwidth(headers[i]) for i in eachindex(headers)]
-    for i in eachindex(widths)
-        widths[i] = max(widths[i], textwidth(types[i]))
-        for row in rows
-            widths[i] = max(widths[i], textwidth(row[i]))
-        end
-    end
-    rule = " " * join(("-"^(width + 2) for width in widths), " ") * "\n"
-    print(io, rule)
-    _print_compact_row(io, headers, widths)
-    _print_compact_row(io, types, widths)
-    print(io, rule)
-    for row in rows
-        _print_compact_row(io, row, widths)
-    end
-    print(io, rule)
-    return nothing
+    show_table(io, table)
 end
 function Base.show(io::IO, row::MetidaTableRow)
     print(io, "Row: (")
