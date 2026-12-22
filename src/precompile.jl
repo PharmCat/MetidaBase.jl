@@ -14,6 +14,16 @@ PrecompileTools.@compile_workload begin
     mtr = mt[1, :]
     names(mt)
     mt = MetidaBase.metida_table([1,2,3], ["a", "b", "c"], names = (:a, :b))
+    sprint(show, mt)
+    show_table(
+        IOBuffer(),
+        mt;
+        header = (["A" "B"], ["" ""]),
+        formatter = (value, row, column) -> value,
+        value_style = :compact,
+        alignment = :auto,
+        border = :spaced,
+    )
     pushfirst!(mt, [0, " "])
     ntr = NamedTuple{(:b, :a)}(["d", 10])
     pushfirst!(mt, ntr)

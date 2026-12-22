@@ -10,9 +10,10 @@ module MetidaBase
 
     import Base: getindex, length, haskey, ht_keyindex, show, pushfirst!, iterate, size, findfirst, findlast, findall, findnext, findprev, push!, append!
 
-    export DataSet, MetidaTable, getdata, getid
+    export DataSet, MetidaTable, getdata, getid, show_table
 
     include("abstracttype.jl")
+    include("tableprint.jl")
     include("m_tables.jl")
     include("dataset.jl")
     include("types.jl")
