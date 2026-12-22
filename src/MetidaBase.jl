@@ -2,10 +2,9 @@
 # Copyright © 2019-2020 Vladimir Arnautov aka PharmCat <mail@pharmcat.net>
 module MetidaBase
 
-    using Tables, StatsModels, Requires#, Reexport
+    using Tables, StatsAPI, Requires#, Reexport
 
-    import StatsBase
-    import StatsModels: RegressionModel
+    import StatsAPI: RegressionModel
     import Tables: istable, columnaccess, columns, getcolumn, columnnames, schema, rowaccess, rows
 
     import Base: getindex, length, haskey, ht_keyindex, show, pushfirst!, iterate, size, findfirst, findlast, findall, findnext, findprev, push!, append!
